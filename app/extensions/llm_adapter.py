@@ -92,6 +92,8 @@ GLM_MULTI_TARGET_INSTRUCTION = (
 
 def _glm_thinking_payload(model: str, config: Any) -> dict[str, str] | None:
     """Keep GLM point-selection calls within hCaptcha response budgets."""
+    if model.lower().startswith("glm-5.3"):
+        return {"type": "enabled"}
     if not model.lower().startswith("glm-4.5"):
         return None
     if getattr(config, "thinking_config", None) is None:
